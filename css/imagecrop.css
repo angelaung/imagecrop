@@ -1,0 +1,54 @@
+@import url("../bower_components/Jcrop/css/Jcrop.min.css");
+
+.imagecrop-image,
+.imagecrop-preview-image,
+.imagecrop-original {
+    width: 100%;
+    max-width: none;
+}
+
+.imagecrop-original {
+    border: 1px solid #fff;
+}
+
+.imagecrop-preview {
+    overflow: hidden;
+    margin: 0 auto;
+    border: 1px solid #000;
+    position: relative;
+}
+
+@media (max-width: 768px) {
+    .jcrop-handle.ord-s {
+        transform: scale(2);
+        -ms-transform: scale(2);
+        -moz-transform: scale(2);
+        -webkit-transform: scale(2);
+        -o-transform: scale(2);
+    }
+}
+
+.imagecrop-linkkred-overlay {
+    height: 100%;
+    position: absolute;
+    width: 100%;
+}
+
+.imagecrop-linkkred-overlay .steps-template {
+    padding: 15% 30%;
+}
+
+.imagecrop-linkkred-overlay .steps-template .steps-template-avatar {
+    height: 30px;
+    width: 30px;
+    margin: 0 auto 10px;
+    border-radius: 100%;
+    background-color: #ffffff;
+}
+
+.imagecrop-linkkred-overlay .steps-template .steps-template-link {
+    height: 13px;
+    margin-bottom: 5px;
+    position: relative;
+    background-color: #ffffff;
+}

@@ -1,0 +1,23 @@
+{
+  "name": "imagecrop",
+  "version": "3.0.3",
+  "description": "A user interface for cropping images before upload.",
+  "main": "js/imagecrop.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "start": "http-server -o -c-1 .",
+    "test": "npm start"
+  },
+  "repository": {
+    "type": "git",
+    "url": "http://git2.pb/frontend/imagecrop.git"
+  },
+  "author": "Jesse Skinner",
+  "license": "UNLICENSED",
+  "dependencies": {},
+  "devDependencies": {
+    "http-server": "^0.11.1"
+  }
+}

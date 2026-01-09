@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Image Crop Demo</title>
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+	<link rel="stylesheet" href="../css/imagecrop.css">
+	<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha256-3edrmyuQ0w65f8gfBsqowzjJe2iM6n0nKciPUp8y+7E="
+	 crossorigin="anonymous"></script>
+	<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+
+<body>
+
+	<div class="container">
+		<h1>Image Crop Demo</h1>
+
+		<button class="large-image">Crop Large JPEG</button>
+		<button class="svg-image">Crop Small SVG</button>
+		<button class="png-image">Crop transparent PNG</button>
+	</div>
+
+	<script type="module">
+		import ImageCrop from "../js/imagecrop.js";
+
+		function crop(src, options) {
+			const image = new Image();
+
+			image.onload = async function () {
+				try {
+					const bounds = await ImageCrop(image, options);
+					console.log(bounds);
+				} catch (e) {
+					alert(e.message);
+				}
+			}
+
+			image.src = src;
+
+		}
+
+		document.querySelector('.large-image').addEventListener('click', () => {
+			const src = 'https://cdn-images-1.medium.com/max/1600/0*GRB7pnGaz3Uiz9sr.jpg';
+
+			crop(src, {
+				aspectRatio: 1,
+				className: 'test'
+			});
+		});
+
+		document.querySelector('.svg-image').addEventListener('click', () => {
+			const src = 'kitty.svg';
+
+			crop(src, {
+				aspectRatio: 1
+			});
+		});
+
+		document.querySelector('.png-image').addEventListener('click', () => {
+			const src = 'http://www.fnordware.com/superpng/straight.png';
+
+			crop(src, {
+				aspectRatio: 1
+			});
+		});
+	</script>
+	<script>
+	</script>
+</body>
+
+</html>
